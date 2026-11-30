@@ -1,0 +1,7 @@
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.tabs .mini{border-radius:99px;padding:.35rem 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.5rem}
+.card .cat{color:var(--suave);font-size:.85rem}
+.card p{flex:1;margin:0}
+#dC p,#dC li{max-width:60ch}

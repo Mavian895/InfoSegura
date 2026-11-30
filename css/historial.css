@@ -1,0 +1,9 @@
+.sr{position:absolute;left:-999px}
+.barra{display:grid;grid-template-columns:1fr 14rem;gap:.75rem;margin:1rem 0}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;background:var(--tarjeta);border:1px solid var(--borde);border-radius:.8rem;padding:.8rem 1rem}
+.info{flex:1;min-width:12rem}.info small{display:block;color:var(--suave)}
+.acc{display:flex;gap:.4rem}
+.vacio{padding:2rem;text-align:center;color:var(--suave)}
+.pags{display:flex;gap:.4rem;justify-content:center;margin-top:1.2rem}
+@media(max-width:40rem){.barra{grid-template-columns:1fr}}

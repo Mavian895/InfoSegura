@@ -1,0 +1,87 @@
+/* InfoSegura · landing según pantallas de Figma (usa variables de base.css: A+/A- y alto contraste funcionan) */
+main.land{max-width:68rem;padding:2.5rem 1.25rem 3rem}
+.land section{margin-bottom:3.5rem}
+.land h2{font-size:1.9rem;text-align:center}
+.eyebrow{text-align:center;color:var(--azul);font-weight:700;font-size:.9rem;margin:0 0 .4rem}
+.sub{text-align:center;color:var(--suave);font-size:1.15rem;margin:.2rem 0 1.5rem}
+.centro{justify-content:center}
+.centro-t{text-align:center}
+
+/* ----- Inicio ----- */
+.inicio{text-align:center}
+.inicio h1{font-size:clamp(2rem,5vw,2.9rem);margin:.8rem 0 .3rem}
+.inicio h1 em{font-style:normal;color:var(--azul)}
+.pill{display:inline-flex;align-items:center;gap:.4rem}
+.mini-esc svg{width:1rem;height:1rem;display:block}
+.caja{max-width:44rem;margin:0 auto;text-align:left;padding:1.5rem}
+.caja textarea{min-height:8rem;resize:vertical}
+.caja .nota{margin:.6rem 0 0}
+#nombreArch:empty{display:none}
+#progreso{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+.giro{width:1.2rem;height:1.2rem;border:3px solid var(--borde);border-top-color:var(--azul);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+
+/* ----- Resultado ----- */
+.resultado{max-width:52rem;margin-left:auto;margin-right:auto}
+.resultado h2:focus{outline:none}
+.semaforo{display:flex;align-items:center;gap:1.1rem;border-radius:1rem;padding:1.1rem 1.4rem;margin:1rem 0;border:1px solid currentColor}
+.semaforo.falso{background:var(--rojo-bg);color:var(--rojo)}
+.semaforo.dudoso{background:var(--amb-bg);color:var(--amb)}
+.semaforo.verdadero{background:var(--ver-bg);color:var(--ver)}
+.semaforo .ico{width:3.4rem;height:3.4rem;font-size:1.8rem;border:3px solid currentColor;background:transparent}
+.semaforo div{flex:1}
+.semaforo small{display:block;font-weight:700}
+.semaforo strong{display:block;font-size:1.8rem;line-height:1.2}
+.semaforo span#resumen{color:var(--texto)}
+.res-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}
+.col-der{display:grid;gap:1rem}
+.panel{background:var(--tarjeta);border:1px solid var(--borde);border-radius:1rem;padding:1.1rem 1.25rem}
+.panel h3{font-size:1.1rem}
+.panel.falso h3{color:var(--rojo)}.panel.dudoso h3{color:var(--amb)}.panel.verdadero h3{color:var(--ver)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.items li{border-radius:.6rem;padding:.55rem .8rem;border:1px solid currentColor}
+.items li strong{display:block;color:var(--texto)}
+.items li span{font-size:.9rem;color:var(--texto)}
+.panel.falso .items li{background:var(--rojo-bg);color:var(--rojo)}
+.panel.dudoso .items li{background:var(--amb-bg);color:var(--amb)}
+.panel.verdadero .items li{background:var(--ver-bg);color:var(--ver)}
+.mensaje p{margin:0;overflow-wrap:anywhere}
+.audio .btn{width:100%;margin-top:.4rem}
+.recom{display:flex;flex-direction:column;gap:.1rem;background:var(--amb-bg);color:var(--amb);border:1px solid currentColor;border-radius:.8rem;padding:.8rem 1.1rem;margin:1rem 0}
+.recom span{color:var(--texto)}
+.acciones.centro{margin-top:.8rem}
+.btn.chico{padding:.35rem .9rem;font-size:.95rem}
+.detalle{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.detalle ol,.fuentes{margin:0;padding-left:1.2rem}
+.detalle li{margin-bottom:.4rem}
+#reportar:disabled,#guardar:disabled{opacity:.55}
+
+/* ----- Cómo funciona ----- */
+.pasos{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pasos li{position:relative;text-align:center}
+.pasos p{margin:0;color:var(--suave)}
+.icono{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:.8rem;background:var(--fondo);border:1px solid var(--borde);font-size:1.5rem;margin:0 auto .6rem}
+.pasos .n{position:absolute;top:.8rem;right:1rem;color:var(--suave);font-weight:700}
+
+/* ----- Aprende ----- */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.consejo{display:flex;flex-direction:column;gap:.4rem}
+.consejo .icono{margin:0 0 .3rem}
+.consejo h3{font-size:1.05rem;margin:0}
+.consejo p{margin:0;font-size:.95rem}
+.recuerda{background:var(--fondo);border-radius:.5rem;padding:.4rem .6rem;color:var(--texto)}
+.consejo .acciones{margin-top:auto;padding-top:.5rem}
+.ejemplo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--amb-bg);color:var(--amb);border:1px solid currentColor;border-radius:1rem;padding:1rem 1.4rem;margin:1.2rem 0}
+.ejemplo p{margin:.2rem 0}.ejemplo .frase{font-size:1.15rem;color:var(--texto)}
+
+/* ----- Pie ----- */
+.foot{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:center;background:var(--tarjeta);border-top:1px solid var(--borde)}
+
+
+@media(max-width:60rem){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:44rem){
+ .res-grid,.detalle,.pasos{grid-template-columns:1fr}
+ .grid4{grid-template-columns:1fr}
+ .semaforo{flex-wrap:wrap}
+}
+[data-voz=no] .audio,[data-voz=no] [data-leer]{display:none}

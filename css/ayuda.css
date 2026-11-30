@@ -1,0 +1,6 @@
+.cols{display:grid;grid-template-columns:1fr 17rem;gap:1.5rem;align-items:start}
+details{background:var(--tarjeta);border:1px solid var(--borde);border-radius:.7rem;padding:.7rem 1rem;margin-bottom:.5rem}
+summary{cursor:pointer;font-weight:700}
+.sep{margin-top:2rem}
+.err,.ok{margin:.5rem 0}
+@media(max-width:44rem){.cols{grid-template-columns:1fr}}

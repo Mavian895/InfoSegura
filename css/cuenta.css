@@ -1,0 +1,15 @@
+.op{display:flex;gap:.6rem;align-items:center;font-weight:400;cursor:pointer;margin:.3rem 0}
+.op input{width:auto;flex:none;accent-color:var(--azul)}
+.rol{border:1px solid var(--borde);border-radius:.8rem;padding:.6rem 1rem .8rem;margin:.9rem 0 0}
+.rol legend{font-weight:700;padding:0 .4rem}
+
+.entrada{max-width:60rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:2.5rem}
+.marca{background:var(--fondo);border:2px solid var(--borde);border-radius:1.5rem;padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem}
+.marca .logo{font-size:2rem}.marca .logo .esc{width:3.2rem;height:3.2rem}.marca .logo .esc svg{width:2rem;height:2rem}
+.marca p{font-size:1.2rem;font-style:italic;max-width:24ch;margin:0}
+.marca .port{width:7rem;color:var(--azul-osc)}
+.panel-e{display:grid;align-items:center}
+#eleccion{display:grid;gap:1rem;text-align:center;padding:2rem}
+#eleccion h1{margin:0}#eleccion p{margin:0}
+#formas{padding:1.5rem}
+@media(max-width:44rem){.entrada{grid-template-columns:1fr}}

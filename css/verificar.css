@@ -1,0 +1,21 @@
+.hero{text-align:center;margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;color:var(--azul)}
+.caja{max-width:44rem;margin:0 auto;text-align:left}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--borde);margin-bottom:1rem;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--texto);font:inherit;padding:.5rem .9rem;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--azul);color:var(--azul);font-weight:700}
+textarea{min-height:8rem;resize:vertical}
+.drop{display:block;text-align:center;border:2px dashed var(--azul);border-radius:.8rem;padding:2rem 1rem;cursor:pointer;font-weight:400}
+.drop.sobre{background:var(--fondo)}
+.fila{display:flex;justify-content:flex-end}
+#progreso{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+.giro{width:1.2rem;height:1.2rem;border:3px solid var(--borde);border-top-color:var(--azul);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+#resultado{margin-top:2rem}
+.semaforo{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;border-radius:1rem;padding:1rem 1.25rem;margin-bottom:1rem}
+.semaforo .ico{width:3rem;height:3rem;font-size:1.5rem;border:3px solid currentColor;background:transparent}
+.semaforo strong{font-size:1.6rem;display:block}
+.semaforo div{flex:1;min-width:12rem}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.dos ul,#fuentes{margin:0;padding-left:1.2rem}
+@media(max-width:40rem){.dos{grid-template-columns:1fr}}
