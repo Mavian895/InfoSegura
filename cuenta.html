@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuenta · InfoSegura</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ayuda.css"><link rel="stylesheet" href="css/cuenta.css"></head><body><a class="salto" href="#main">Saltar al contenido</a><header class="cab" id="cabecera" data-activo="cuenta"></header>
+<main id="main" class="entrada"><section class="marca"><span class="logo" id="marcaLogo"></span><p>Plataforma digital comprometida a combatir la desinformación digital en internet</p><svg class="port" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1"/><path d="M1 18h18"/><path d="M18 9l4 1.5v3.5c0 3-2 4.8-4 5.5-2-.7-4-2.5-4-5.5v-3.5z"/></svg></section>
+<section class="panel-e"><div id="eleccion" class="tarjeta"><h1>Iniciar sesión</h1><p class="nota">¿Cómo vas a entrar?</p><button class="btn" data-rol="usuario">Usuario</button><button class="btn" data-rol="admin">Administrador</button><p class="nota">¿Primera vez? <a href="#registro">Crea tu cuenta</a></p></div>
+<div class="tarjeta" id="formas" hidden><button type="button" class="mini" id="volverE">← Cambiar tipo de acceso</button>
+<div class="tabs" id="tabsC" role="tablist" style="display:flex;gap:.5rem;margin:1rem 0"><button class="mini" data-v="login" role="tab">Iniciar sesión</button><button class="mini" data-v="registro" role="tab">Crear cuenta</button></div>
+<form id="login" novalidate><h1>Iniciar sesión</h1>
+<p class="nota">Entra como adulto mayor, familiar, moderador o administrador: te llevaremos a tu espacio.</p>
+<label for="lc">Correo</label><input id="lc" type="email" autocomplete="email"><label for="lp" style="margin-top:.8rem">Contraseña</label><input id="lp" type="password" autocomplete="current-password">
+<p class="error" role="alert" hidden></p><div class="acciones"><button class="btn">Iniciar sesión</button></div>
+<details style="margin-top:1rem"><summary>Cuentas de demostración del personal</summary>
+<p class="nota" style="margin:.5rem 0 0">Administrador: <strong>admin@infosegura.pe</strong> · Admin2026!<br>Moderador: <strong>moderador@infosegura.pe</strong> · Moderador2026!</p></details></form>
+<form id="registro" novalidate hidden><h1>Crear cuenta</h1>
+<label for="rn">Nombre</label><input id="rn" autocomplete="name"><label for="rc" style="margin-top:.8rem">Correo</label><input id="rc" type="email" autocomplete="email">
+<label for="rp" style="margin-top:.8rem">Contraseña (mínimo 8 caracteres)</label><input id="rp" type="password" autocomplete="new-password"><label for="rp2" style="margin-top:.8rem">Repite la contraseña</label><input id="rp2" type="password" autocomplete="new-password">
+<fieldset class="rol"><legend>¿Cómo vas a usar InfoSegura?</legend>
+<label class="op"><input type="radio" name="rol" value="adulto" checked> Quiero verificar mis mensajes</label>
+<label class="op"><input type="radio" name="rol" value="familiar"> Soy familiar y quiero apoyar a un adulto mayor</label></fieldset>
+<p class="error" role="alert" hidden></p><div class="acciones"><button class="btn">Crear cuenta</button></div></form>
+<p class="nota">Demostración: las cuentas se guardan solo en este navegador.</p></div></section></main>
+<footer class="pie" id="pie"></footer><script src="js/app.js"></script><script src="js/cuenta.js"></script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuidado familiar · InfoSegura</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/historial.css"><link rel="stylesheet" href="css/familia.css"></head><body hidden><a class="salto" href="#main">Saltar al contenido</a><header class="cab" id="cabecera" data-activo="familiar"></header>
+<main id="main"><p class="crumb">CUIDADO FAMILIAR / <span id="crumb"></span></p><h1 id="tit"></h1>
+<nav class="subtabs" aria-label="Cuidado familiar"><a href="#historial" id="tHistorial">Historial</a><a href="#avisos" id="tAvisos">Avisos <span id="nAv" class="chip" hidden></span></a><a href="#alertas" id="tAlertas">Alertas de estafa</a><a href="#accesibilidad" id="tAccesibilidad">Accesibilidad</a></nav>
+
+<section id="sinPersona" class="tarjeta" hidden><h2>Aún no tienes a nadie vinculado</h2><p>Pídele a un adulto mayor su código (lo genera en “Mi familia”) y vincúlate para acompañarle.</p><button class="btn" data-abrir>Vincular con un adulto mayor</button></section>
+
+<section id="conPersona" hidden>
+ <div class="tarjeta fila-t persona"><span>Persona vinculada: <strong id="nomA"></strong></span><div class="acciones" style="margin:0"><a class="btn sec" id="verifPara" href="#">Verificar para esta persona</a><button class="mini" id="cambiar">Cambiar persona</button></div></div>
+ <div class="tarjeta" id="sinAcceso" hidden><p>Esta persona desactivó tu acceso. Puedes pedirle que lo vuelva a activar desde “Mi familia”.</p></div>
+
+ <div id="vHistorial" hidden>
+  <div class="stats" id="stats"></div>
+  <p class="nota" style="margin-top:1rem">Solo lectura: puedes revisar el historial, pero no modificar lo que la persona guardó.</p>
+  <div class="barra"><div><label for="q" class="sr">Buscar</label><input id="q" type="search" placeholder="Buscar por palabra clave…"></div><div><label for="filtro" class="sr">Filtrar</label><select id="filtro"><option value="">Todos los resultados</option><option value="falso">Parece falso</option><option value="dudoso">No se puede confirmar</option><option value="verdadero">Parece verdadero</option></select></div></div>
+  <ul id="items" class="lista"></ul><nav id="pags" class="pags" aria-label="Paginación"></nav>
+ </div>
+
+ <div id="vAvisos" hidden>
+  <div class="tarjeta"><h2>¿Cuándo quieres recibir los avisos?</h2><p class="nota">Elige una sola opción. Puedes cambiarla cuando lo necesites.</p>
+   <div class="opciones" id="prefAv" role="radiogroup" aria-label="Frecuencia de avisos">
+    <label class="opcion"><strong><input type="radio" name="av" value="inmediata"> Inmediata</strong><small>Un aviso por cada resultado falso o dudoso.</small></label>
+    <label class="opcion"><strong><input type="radio" name="av" value="diario"> Resumen diario</strong><small>Un resumen al día con las verificaciones importantes.</small></label>
+    <label class="opcion"><strong><input type="radio" name="av" value="desactivada"> Desactivada</strong><small>No recibirás avisos de sus verificaciones.</small></label></div>
+   <div class="fila-t"><small class="nota" id="frec"></small><button class="btn" id="guardarAv">Guardar preferencias</button></div></div>
+  <div class="fila-t" style="margin:1.2rem 0 .5rem"><h2 style="margin:0">Avisos recientes</h2><span class="chip" id="chipAv" hidden></span></div>
+  <ul id="avisos" class="lista"></ul>
+ </div>
+
+ <div id="vAlertas" hidden>
+  <form class="tarjeta" id="formAl" novalidate><h2>Nueva alerta</h2>
+   <label for="alTexto">Palabra o frase a detectar</label><input id="alTexto" maxlength="80" placeholder="Ej.: código de seguridad" autocomplete="off">
+   <div class="tabs" id="alModo" role="group" aria-label="Tipo de alerta" style="margin-top:.7rem"><button type="button" class="mini" data-m="frase" aria-pressed="true">Contiene la frase</button><button type="button" class="mini" data-m="patron" aria-pressed="false">Patrón de riesgo</button></div>
+   <p class="nota" id="alAyuda"></p><p id="errAl" class="error" role="alert" hidden></p>
+   <div class="fila-t"><small class="nota">La alerta no cambia el resultado de la verificación.</small><button class="btn">Crear alerta</button></div></form>
+  <h2 style="margin:1.2rem 0 .5rem">Alertas creadas</h2><ul id="listaAl" class="lista"></ul>
+ </div>
+
+ <div id="vAccesibilidad" hidden><div class="dos-col">
+  <div class="tarjeta"><h2>Preferencias de la persona</h2>
+   <h3 style="font-size:1rem">Tamaño del texto</h3><p class="nota">Elige el tamaño que resulte más cómodo.</p>
+   <div class="tabs" id="tam" role="group" aria-label="Tamaño del texto"><button class="mini" data-fs="16">Normal</button><button class="mini" data-fs="20">Grande</button><button class="mini" data-fs="24">Muy grande</button></div>
+   <div class="pref-fila"><div><strong>Alto contraste</strong><small>Mayor diferencia entre el fondo y las letras.</small></div><label class="sw"><span id="altoT"></span><input type="checkbox" role="switch" id="altoC" aria-label="Alto contraste"></label></div>
+   <div class="pref-fila"><div><strong>Lectura en voz alta</strong><small>Permite escuchar mensajes y resultados.</small></div><label class="sw"><span id="vozT"></span><input type="checkbox" role="switch" id="vozC" aria-label="Lectura en voz alta"></label></div></div>
+  <div class="tarjeta"><h2>Vista previa</h2><div class="prev" id="prev"><span class="tag">Resultado de ejemplo</span><h3>Este mensaje es falso</h3><p>No compartas tus claves ni códigos de seguridad.</p><button class="btn sec" id="prevVoz" type="button">Escuchar resultado</button></div></div>
+ </div>
+ <div class="acciones" style="justify-content:center"><button class="btn sec" id="restab">Restablecer</button><button class="btn" id="aplicar">Guardar y aplicar</button></div></div>
+</section></main>
+
+<dialog id="dlgVer"><h2>Detalle</h2><div id="detalle"></div><div class="acciones"><button class="btn" data-cerrar>Cerrar</button></div></dialog>
+<dialog id="dlgPersona"><h2>Persona vinculada</h2><ul id="listaP" class="lista"></ul>
+ <h3 style="margin-top:1rem">Vincular a otra persona</h3>
+ <form id="vinc" novalidate><label for="cod">Código de 6 dígitos (lo genera el adulto mayor en “Mi familia”)</label><input id="cod" inputmode="numeric" maxlength="6" autocomplete="off" style="max-width:14rem"><p id="errV" class="error" role="alert" hidden></p><div class="acciones"><button class="btn">Vincular</button></div></form>
+ <div class="acciones"><button class="btn sec" data-cerrar>Cerrar</button></div></dialog>
+<footer class="pie" id="pie"></footer><script src="js/app.js"></script><script src="js/familiar.js"></script></body></html>

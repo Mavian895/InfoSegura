@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verifica antes de compartir · InfoSegura</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/verificar.css"></head><body><a class="salto" href="#main">Saltar al contenido</a><header class="cab" id="cabecera" data-activo="inicio"></header>
+<main id="main">
+<section class="hero"><span class="pill">Verifica antes de compartir</span>
+<h1>¿Tienes información <em>sospechosa</em>?</h1><p>Compruébala antes de compartirla</p></section>
+<section class="caja tarjeta" aria-label="Verificar información">
+ <div class="tabs" id="tipos" role="tablist">
+  <button type="button" role="tab" data-tipo="texto" aria-selected="true">Texto o enlace</button>
+  <button type="button" role="tab" data-tipo="imagen" aria-selected="false">Imagen</button>
+  <button type="button" role="tab" data-tipo="video" aria-selected="false">Video</button>
+  <button type="button" role="tab" data-tipo="audio" aria-selected="false">Audio</button>
+ </div>
+ <form id="form" novalidate>
+  <div id="pTexto"><label for="msg">Mensaje o enlace</label>
+   <textarea id="msg" maxlength="1000" placeholder="Pega aquí el mensaje o enlace que quieres comprobar…"></textarea>
+   <div class="fila"><small id="cont" class="nota">0/1000</small></div></div>
+  <div id="pArchivo" hidden>
+   <label class="drop" id="drop" for="archivo">Arrastra tu archivo aquí o selecciónalo<br><small id="formatos" class="nota"></small></label>
+   <input type="file" id="archivo" hidden><p id="nombreArch" class="nota"></p></div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div class="acciones">
+   <button type="button" class="btn sec" id="adjuntar">Adjuntar archivo</button>
+   <button type="button" class="btn sec" id="dictar">Dictar mensaje</button>
+   <button class="btn" id="verificar">Verificar</button>
+  </div>
+ </form>
+ <div id="progreso" hidden><span class="giro"></span><span role="status">Analizando…</span><button type="button" class="btn sec" id="cancelar">Cancelar</button></div>
+</section>
+
+<section id="resultado" class="caja tarjeta" hidden>
+ <h2 id="tRes" tabindex="-1">Resultado de verificación</h2>
+ <div id="semaforo" class="semaforo"><span id="ico" class="ico" aria-hidden="true"></span>
+  <div><strong id="veredicto"></strong><span id="resumen"></span></div>
+  <button type="button" class="btn sec" id="escuchar">Escuchar explicación</button></div>
+ <div class="dos"><div><h3>¿Por qué?</h3><ul id="porque"></ul></div><div><h3>Señales identificadas</h3><ul id="senales"></ul></div></div>
+ <h3>Fuentes para contrastar</h3>
+ <ul id="fuentes"><li><a href="https://www.gob.pe/" target="_blank" rel="noopener">Gobierno del Perú – Alertas de estafas</a></li>
+ <li><a href="https://www.indecopi.gob.pe/" target="_blank" rel="noopener">Indecopi – Fraudes y engaños comunes</a></li>
+ <li><a href="https://www.policia.gob.pe/" target="_blank" rel="noopener">Policía Nacional – Ciberseguridad</a></li></ul>
+ <div id="destinoBox" hidden><label for="destino">Guardar en el historial de</label><select id="destino"></select></div>
+ <div class="acciones">
+  <button type="button" class="btn sec" id="nueva">Nueva verificación</button>
+  <button type="button" class="btn" id="guardar">Guardar en historial</button>
+  <button type="button" class="btn sec" id="descargar">Descargar reporte</button>
+  <button type="button" class="btn sec" id="compartir">Compartir</button>
+  <button type="button" class="btn sec" id="reportar" hidden>Reportar enlace</button></div>
+ <p class="nota">Este análisis es orientativo y no es 100 % fiable. Contrasta siempre con fuentes oficiales.</p>
+</section>
+</main><footer class="pie" id="pie"></footer>
+<script src="js/app.js"></script><script src="js/verificar.js"></script></body></html>

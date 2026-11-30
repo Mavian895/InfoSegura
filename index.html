@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inicio · InfoSegura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a class="salto" href="#main">Saltar al contenido</a>
+<header class="cab" id="cabecera" data-activo="inicio"></header>
+
+<main id="main" class="land">
+
+<!-- ===== Inicio (pantalla Figma: ¿Tienes información sospechosa?) ===== -->
+<section class="inicio" id="inicio">
+ <span class="pill"><span class="mini-esc" id="escMini" aria-hidden="true"></span>Verifica antes de compartir</span>
+ <h1>¿Tienes información <em>sospechosa</em>?</h1>
+ <p class="sub">Compruébala antes de compartirla</p>
+
+ <div class="caja tarjeta" id="cajaVer">
+  <form id="form" novalidate>
+   <label for="msg">Mensaje o enlace</label>
+   <textarea id="msg" maxlength="1000" placeholder="Pega aquí el mensaje o enlace que quieres comprobar…"></textarea>
+   <input type="file" id="archivo" accept="image/*,video/*,audio/*" hidden>
+   <p id="nombreArch" class="nota"></p>
+   <p id="error" class="error" role="alert" hidden></p>
+   <div class="acciones">
+    <button type="button" class="btn sec" id="adjuntar">Adjuntar archivo</button>
+    <button type="button" class="btn sec" id="dictar">Dictar mensaje</button>
+    <button class="btn" id="verificar">Verificar</button>
+   </div>
+   <p class="nota">Puedes verificar mensajes, enlaces, imágenes, videos y audios (hasta 15 MB).</p>
+  </form>
+  <div id="progreso" hidden><span class="giro"></span><span role="status">Analizando…</span><button type="button" class="btn sec" id="cancelar">Cancelar</button></div>
+ </div>
+</section>
+
+<!-- ===== Resultado (pantalla Figma: Esto es lo que encontramos) ===== -->
+<section class="resultado" id="resultado" aria-labelledby="tRes" hidden>
+ <p class="eyebrow">Resultado de verificación</p>
+ <h2 id="tRes" tabindex="-1">Esto es lo que encontramos</h2>
+
+ <div id="semaforo" class="semaforo">
+  <span id="ico" class="ico" aria-hidden="true"></span>
+  <div><small>Resultado</small><strong id="veredicto"></strong><span id="resumen"></span></div>
+ </div>
+
+ <div class="res-grid">
+  <div id="panelPq" class="panel">
+   <h3 id="pqTitulo"></h3>
+   <ul id="pqItems" class="items"></ul>
+  </div>
+  <div class="col-der">
+   <div class="panel mensaje"><h3>Mensaje que verificaste</h3><p id="mensajeV"></p></div>
+   <div class="panel audio"><h3>Escucha la explicación</h3><p class="nota">Te contamos el resultado en voz alta.</p>
+    <button type="button" class="btn sec" id="audioBtn">Reproducir audio</button></div>
+  </div>
+ </div>
+
+ <div id="recom" class="recom"><strong>Recomendación importante</strong><span id="recomTxt"></span></div>
+
+ <div class="acciones centro">
+  <button type="button" class="btn sec" id="nueva">Volver a verificar</button>
+  <button type="button" class="btn" id="guardar">Guardar resultado</button>
+ </div>
+ <div class="acciones centro">
+  <button type="button" class="btn sec chico" id="porque" aria-expanded="false" aria-controls="detalle">¿Por qué?</button>
+  <button type="button" class="btn sec chico" id="ayuda">Pedir ayuda a un familiar</button>
+  <button type="button" class="btn sec chico" id="reportar">Reportar fuente</button>
+ </div>
+
+ <div id="detalle" class="detalle" hidden>
+  <div class="panel"><h3 id="dTitulo">Las razones principales</h3><ol id="dRazones"></ol></div>
+  <div class="panel"><h3>Fuentes que consultamos</h3><p class="nota">Compara el mensaje con estas fuentes oficiales.</p>
+   <ul class="fuentes">
+    <li><a href="https://www.gob.pe/" target="_blank" rel="noopener">Gobierno del Perú – Alertas de estafas</a></li>
+    <li><a href="https://www.indecopi.gob.pe/" target="_blank" rel="noopener">Indecopi – Fraudes y engaños comunes</a></li>
+    <li><a href="https://www.policia.gob.pe/" target="_blank" rel="noopener">Policía Nacional – Ciberseguridad</a></li>
+   </ul></div>
+ </div>
+ <p class="nota centro-t">Este análisis es orientativo y no es 100 % fiable. Contrasta siempre con fuentes oficiales.</p>
+</section>
+
+<!-- ===== Cómo funciona (pantalla Figma: 3 pasos sencillos) ===== -->
+<section class="como" id="como" aria-labelledby="tComo">
+ <p class="eyebrow">3 pasos sencillos</p>
+ <h2 id="tComo">¿Cómo funciona?</h2>
+ <ol class="pasos">
+  <li class="tarjeta"><span class="icono" aria-hidden="true">📄</span><span class="n">1</span><h3>Ingresa el contenido</h3><p>Pega un mensaje o enlace, dicta con tu voz o adjunta un archivo.</p></li>
+  <li class="tarjeta"><span class="icono" aria-hidden="true">🔍</span><span class="n">2</span><h3>Lo verificamos</h3><p>Revisamos señales de engaño y fuentes confiables por ti.</p></li>
+  <li class="tarjeta"><span class="icono" aria-hidden="true">✅</span><span class="n">3</span><h3>Te mostramos el resultado</h3><p>Con colores, explicación simple y la opción de escucharlo.</p></li>
+ </ol>
+</section>
+
+<!-- ===== Aprende (pantalla Figma: Recomendaciones de contenido educativo) ===== -->
+<section class="aprende" id="aprende" aria-labelledby="tApr">
+ <p class="eyebrow">Aprende a protegerte</p>
+ <h2 id="tApr">Recomendaciones de contenido educativo</h2>
+ <p class="sub">Consejos simples para no caer en engaños.</p>
+ <div class="grid4">
+  <article class="tarjeta consejo"><span class="icono" aria-hidden="true">🛡️</span><h3>Cuida tus claves</h3>
+   <p>Nunca compartas tu contraseña ni el código que llega a tu celular.</p>
+   <p class="recuerda"><strong>Recuerda:</strong> tu banco nunca te pedirá información por mensaje.</p>
+   <div class="acciones"><button type="button" class="mini" data-leer>Escuchar</button><button type="button" class="mini" data-comp>Compartir</button></div></article>
+  <article class="tarjeta consejo"><span class="icono" aria-hidden="true">❓</span><h3>Desconfía de la urgencia</h3>
+   <p>Si te dicen «hoy» o «última oportunidad», detente y consulta.</p>
+   <p class="recuerda"><strong>Recuerda:</strong> los estafadores no quieren darte tiempo para pensar.</p>
+   <div class="acciones"><button type="button" class="mini" data-leer>Escuchar</button><button type="button" class="mini" data-comp>Compartir</button></div></article>
+  <article class="tarjeta consejo"><span class="icono" aria-hidden="true">🔗</span><h3>Revisa antes de compartir</h3>
+   <p>Una noticia impactante también puede ser falsa. Busca quién la publica.</p>
+   <p class="recuerda"><strong>Recuerda:</strong> verifica si aparece en medios conocidos o páginas oficiales.</p>
+   <div class="acciones"><button type="button" class="mini" data-leer>Escuchar</button><button type="button" class="mini" data-comp>Compartir</button></div></article>
+  <article class="tarjeta consejo"><span class="icono" aria-hidden="true">📞</span><h3>Llama por otro medio</h3>
+   <p>Si un familiar pide dinero por mensaje, llámalo a su número de siempre.</p>
+   <p class="recuerda"><strong>Recuerda:</strong> su cuenta podría haber sido robada.</p>
+   <div class="acciones"><button type="button" class="mini" data-leer>Escuchar</button><button type="button" class="mini" data-comp>Compartir</button></div></article>
+ </div>
+ <div class="ejemplo">
+  <div><strong>Ejemplo sospechoso</strong>
+   <p class="frase">«¡Ganaste un premio! Entra ahora y coloca tu clave»</p>
+   <p class="nota">Alerta: ofrece un premio, te apura y pide información privada.</p></div>
+  <button type="button" class="btn sec" id="probar">Probar este mensaje</button>
+ </div>
+ <div class="acciones centro"><a class="btn sec" href="aprende.html">Ver todas las guías</a></div>
+</section>
+
+</main>
+
+<!-- Compartir / pedir ayuda (pantalla Figma: Compartir recomendación) -->
+<dialog id="dlgAyuda"><article>
+ <h2>Pedir ayuda a un familiar</h2>
+ <p class="nota">Enviaremos tu último resultado para que alguien de confianza te ayude.</p>
+ <div class="acciones"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn sec" id="mail" href="#">Enviar por correo</a></div>
+ <div class="acciones"><button type="button" class="btn sec" data-cerrar>Cancelar</button></div>
+</article></dialog>
+
+<footer class="pie foot"><span class="logo" id="logoPie"></span><span>Una herramienta sencilla para verificar antes de compartir</span>
+ <a href="cuenta.html#login">Acceso del personal</a></footer>
+
+<script src="js/app.js"></script>
+<script src="js/landing.js"></script>
+
+<!-- Asistente Botpress -->
+<script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/11/23/15/20261123150454-DKAYP6L9.js" defer></script>
+</body>
+</html>

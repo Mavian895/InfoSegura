@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel · InfoSegura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/admin.css"></head><body hidden>
+<div class="shell"><aside class="lado" id="lado"></aside>
+<main id="main">
+<section id="reportes"><h1>Enlaces reportados</h1><p class="nota">Revisa los enlaces sospechosos reportados por los usuarios (HU-09).</p>
+<div class="barra"><input id="q" type="search" placeholder="Buscar por enlace o motivo…" aria-label="Buscar"><select id="est" aria-label="Estado"><option value="">Estado: Todos</option><option>Pendiente</option><option>En revisión</option><option>Confirmado</option><option>Descartado</option></select></div>
+<div class="tabla"><table><thead><tr><th>Enlace</th><th>Motivo</th><th>Reportado por</th><th>Fecha</th><th>Estado</th></tr></thead><tbody id="filas"></tbody></table></div><p id="cuenta" class="nota"></p>
+<form id="det" class="tarjeta" hidden><h2>Detalle del reporte</h2><p id="dEnl"></p><label for="dEst">Actualizar estado</label><select id="dEst"><option>Pendiente</option><option>En revisión</option><option>Confirmado</option><option>Descartado</option></select>
+<label for="dCom" style="margin-top:.6rem">Comentario (opcional)</label><textarea id="dCom" rows="2"></textarea><div class="acciones"><button type="button" class="btn sec" id="dCan">Cancelar</button><button class="btn">Actualizar estado</button></div></form></section>
+
+<section id="problemas" hidden><h1>Problemas reportados</h1><p class="nota">Mensajes que los usuarios enviaron desde el Centro de ayuda.</p>
+<div class="tabla"><table><thead><tr><th>Descripción</th><th>Enviado por</th><th>Fecha</th><th>Estado</th><th><span class="sr">Acción</span></th></tr></thead><tbody id="filasP"></tbody></table></div></section>
+
+<section id="monitoreo" hidden><h1>Monitoreo del servicio</h1><p class="nota">Estado de los componentes principales (HU-10). Datos de ejemplo.</p>
+<p class="semaforo verdadero" id="glob" style="padding:.8rem 1rem"></p><div class="serv" id="serv"></div>
+<h2 style="margin-top:1.5rem">Incidencias recientes</h2><div class="tabla"><table><thead><tr><th>Tipo</th><th>Descripción</th><th>Servicio</th><th>Fecha</th></tr></thead><tbody id="inc"></tbody></table></div></section>
+
+<section id="usuarios" hidden><h1>Usuarios y roles</h1><p class="nota">Cambia roles, suspende cuentas o crea moderadores. Solo el administrador ve esta sección.</p>
+<div class="tabla"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th><span class="sr">Acción</span></th></tr></thead><tbody id="filasU"></tbody></table></div><p id="cuentaU" class="nota"></p>
+<form id="nuevoMod" class="tarjeta" novalidate style="margin-top:1rem"><h2>Crear moderador</h2>
+<div class="form-inline"><div><label for="nm">Nombre</label><input id="nm"></div><div><label for="nc">Correo</label><input id="nc" type="email"></div><div><label for="np">Contraseña temporal (mín. 8)</label><input id="np" type="password" autocomplete="new-password"></div></div>
+<p id="errU" class="error" role="alert" hidden></p><div class="acciones"><button class="btn">Crear moderador</button></div></form></section>
+</main></div>
+<script src="js/app.js"></script><script src="js/admin.js"></script></body></html>
